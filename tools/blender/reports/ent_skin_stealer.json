@@ -1,6 +1,7 @@
 {
   "file": "ent_skin_stealer.glb",
   "bytes": 2329116,
+  "bytes_compressed": 1192052,
   "nodes": [
     {
       "name": "skin_stealer_rig",

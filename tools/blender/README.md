@@ -11,7 +11,16 @@ Blender 4.5 LTS. On Windows:
 BLENDER="/c/Program Files/Blender Foundation/Blender 4.5/blender.exe"
 "$BLENDER" --background --factory-startup --python tools/blender/build_props.py
 "$BLENDER" --background --factory-startup --python tools/blender/inspect_glb.py -- public/assets/models/props.glb
+node tools/compress_models.mjs props
 ```
+
+The last step compresses the file the game ships:
+- Meshopt for geometry, morph targets and animation;
+- WebP for textures.
+
+It runs glTF Transform through npx, so there is nothing to install. Run it last: Blender's importer, and so
+`inspect_glb.py`, can't read a compressed file. It skips files that are already compressed, and writes the shipped
+size into the report as `bytes_compressed`.
 
 | Script | Output |
 |---|---|

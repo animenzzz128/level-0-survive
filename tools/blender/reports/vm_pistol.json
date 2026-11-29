@@ -1,6 +1,7 @@
 {
   "file": "vm_pistol.glb",
   "bytes": 843852,
+  "bytes_compressed": 279116,
   "nodes": [
     {
       "name": "vm_root",

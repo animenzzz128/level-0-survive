@@ -18,7 +18,15 @@ change this file and the code together).
 - **Report:** after exporting, run `tools/blender/inspect_glb.py` on the file; it writes
   `tools/blender/reports/<file>.json` (nodes, triangles, materials, bones, clips, bounds). Commit the report.
 - **Preview:** render one `tools/blender/previews/<file>.png` (front three-quarter view, neutral light) for review.
-- **Budgets** (triangles, LOD0): see each section. File size: props.glb ≤ 3 MB, each entity ≤ 4 MB, viewmodel ≤ 2 MB.
+- **Compression:** last, `node tools/compress_models.mjs <file>` rewrites the `.glb` with:
+  - `EXT_meshopt_compression`: geometry, morph targets and animation, quantised (`KHR_mesh_quantization`);
+  - `EXT_texture_webp`: textures.
+
+  Node names, sockets, materials, clips and triangle counts don't change. The game's loader decodes Meshopt; three.js
+  reads WebP natively.
+- **Budgets** (triangles, LOD0): see each section. File size, measured on the Blender export (the report's `bytes`):
+  props.glb ≤ 3 MB, each entity ≤ 4 MB, viewmodel ≤ 2 MB. The shipped, compressed file is the report's
+  `bytes_compressed`.
 
 ## `props.glb`: one file, one top-level node per prop
 
