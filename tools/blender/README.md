@@ -18,8 +18,10 @@ BLENDER="/c/Program Files/Blender Foundation/Blender 4.5/blender.exe"
 | `build_props.py` | `props.glb`: pickups, furniture, doors, exit door, troffer, landmarks, decor |
 | `build_skin_stealer_scan.py` | `ent_skin_stealer.glb` (v2): the Hunyuan3D scan in `sources/` fitted to the rig, painted from the concept views |
 | `build_skin_stealer.py` | the v1 Skin-Stealer, all from primitives. Still the source of its rig, clips, stolen-face mask and bottle, which `build_skin_stealer_scan.py` imports; run on its own, it writes the v1 model over v2 |
-| `build_howler.py` | `ent_howler.glb` |
-| `build_smiler.py` | `ent_smiler.glb` |
+| `build_howler_scan.py` | `ent_howler.glb` (v2): the Hunyuan3D scan fitted to the rig, painted from the concept views |
+| `build_howler.py` | the v1 Howler, all from primitives. Still the source of its rig, clips and sockets, which `build_howler_scan.py` imports; run on its own, it writes the v1 model over v2 |
+| `build_smiler_scan.py` | `ent_smiler.glb` (v2): the Hunyuan3D scan fitted to the rig, with the v1 glowing face |
+| `build_smiler.py` | the v1 Smiler, all from primitives. Still the source of its rig, clips, sockets and face mesh, which `build_smiler_scan.py` imports; run on its own, it writes the v1 model over v2 |
 | `build_viewmodel.py` | `vm_pistol.glb` |
 
 - `sources/`: scan meshes from an image-to-3D model, made by `tools/hunyuan/generate.py`; how and under which

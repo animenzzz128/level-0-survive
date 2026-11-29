@@ -1216,4 +1216,5 @@ def render_previews(rig, face):
     rig.animation_data.action = None
 
 
-main()
+if __name__ == '__main__':
+    main()

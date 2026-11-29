@@ -1,6 +1,6 @@
 {
   "file": "ent_howler.glb",
-  "bytes": 1508336,
+  "bytes": 3297612,
   "nodes": [
     {
       "name": "howler_rig",
@@ -42,7 +42,7 @@
   "meshes": [
     {
       "name": "howler_body",
-      "triangles": 11569,
+      "triangles": 11730,
       "materials": [
         "howler_body",
         "howler_starter"
@@ -193,23 +193,23 @@
   "top_level_bounds": {
     "howler_rig": {
       "min": [
-        -0.3914,
-        -0.4687,
-        -0.0007
+        -0.5869,
+        -0.4975,
+        0.0
       ],
       "max": [
-        0.3874,
-        0.8598,
-        2.3804
+        0.5929,
+        0.5323,
+        2.4803
       ],
       "size": [
-        0.7787,
-        1.3285,
-        2.381
+        1.1798,
+        1.0298,
+        2.4803
       ]
     }
   },
-  "triangles_total": 11569,
+  "triangles_total": 11730,
   "rest_sockets": {
     "HIT_head": [
       0.0,
@@ -218,13 +218,13 @@
     ],
     "SOCKET_mouth": [
       0.0,
-      2.165,
-      0.3752
+      2.1191,
+      0.4397
     ],
     "HIT_body": [
       0.0,
       1.0925,
-      0.08
+      0.031
     ],
     "JS_CAM": [
       0.0,

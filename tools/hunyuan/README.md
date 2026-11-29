@@ -8,6 +8,8 @@ it, and export it with the same clips and sockets as before.
 | File | Made by | Used by |
 |---|---|---|
 | `tools/blender/sources/skin_stealer_hunyuan2mv.glb` | `generate.py skin_stealer` | `tools/blender/build_skin_stealer_scan.py` |
+| `tools/blender/sources/howler_hunyuan2mv.glb` | `generate.py howler` | `tools/blender/build_howler_scan.py` |
+| `tools/blender/sources/smiler_hunyuan2mv.glb` | `generate.py smiler` | `tools/blender/build_smiler_scan.py` |
 
 ## How the Skin-Stealer scan was made
 
@@ -21,6 +23,21 @@ it, and export it with the same clips and sockets as before.
 | Output | 85,985 vertices, 172,018 triangles, no texture, 4.2 MB |
 
 The Space can change or disappear, so the output is committed. Re-running `generate.py` may not give the same mesh.
+
+## How the Howler and Smiler scans were made
+
+Same Space, model and settings as the Skin-Stealer, on 2026-11-29.
+
+| | Howler | Smiler |
+|---|---|---|
+| Input | Three crops of `concepts/howler/B_turnaround.webp`: front, left side, back | Two crops of `concepts/smiler/B_turnaround.webp`: front, left side |
+| Output | 114,219 vertices, 228,514 triangles, no texture, 5.2 MB | 71,294 vertices, 142,588 triangles, no texture, 3.4 MB |
+
+- **The Smiler has no back view.** The concept draws its back half-transparent, a ghost of the silhouette, and the
+  background remover can't separate it. Front and side were enough: the model filled in a plain back.
+- **The Smiler's crops are padded with their own corner colour**, because its sheet has a gradient background.
+- **Both were usable from the first run.** The crop boxes are in `generate.py`; the Blender scripts project the
+  concept colours from the same boxes.
 
 ### Other attempts
 

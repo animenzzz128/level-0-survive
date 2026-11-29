@@ -93,5 +93,6 @@ CI: `.github/workflows/pages.yml`, job `build`, runs install, lint, test and bui
 - The `.glb` files in `public/assets/models/` are build output of `tools/blender/build_*.py`. Change the script and
   re-run it; never edit a `.glb` by hand. Every model is optional: the procedural placeholder stays as the fallback.
 - Never run `mergeStaticMeshes` on model meshes: it disposes geometry the asset cache still shares.
-- `build_skin_stealer.py` run on its own writes the v1 Skin-Stealer over v2. The v2 model comes from
-  `build_skin_stealer_scan.py`, which imports the v1 script for the rig, clips, mask and bottle.
+- The v1 creature scripts (`build_skin_stealer.py`, `build_howler.py`, `build_smiler.py`) run on their own write the
+  v1 model over v2. The v2 models come from the `build_*_scan.py` scripts, which import the v1 script for the rig,
+  clips, sockets and the parts the scan doesn't replace.

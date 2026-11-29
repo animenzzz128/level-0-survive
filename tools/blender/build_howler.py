@@ -1889,4 +1889,4 @@ def render_previews(arm, actions):
     set_pose(arm, actions, None, 0)
 
 
-main()
+if __name__ == '__main__': main()

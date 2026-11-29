@@ -180,7 +180,7 @@
       "role": "entity: blind sound hunter",
       "priority": "P0",
       "path": "public/assets/models/ent_howler.glb",
-      "status": "model v1 built and in the game (needs a playtest); concept review: concept approved with notes: reverse knees, hunched stance, 3 claws",
+      "status": "model v2 (Hunyuan3D scan, fitted to the v1 rig) in the game, needs a playtest; concept review: concept approved with notes: reverse knees, hunched stance, 3 claws",
       "placeholder_in_game": "procedural primitives in entities.ts (buildHowlerMesh)",
       "technical": {
         "format": "glb, textures embedded as PNG/JPEG, no mesh compression yet (planned: meshopt, KTX2)",
@@ -309,14 +309,38 @@
           ]
         }
       },
-      "ai_generated": true
+      "ai_generated": true,
+      "model_v2": {
+        "file": "public/assets/models/ent_howler.glb",
+        "source": "tools/blender/build_howler_scan.py",
+        "scan": "tools/blender/sources/howler_hunyuan2mv.glb",
+        "scan_made_with": "Hunyuan3D-2mv (Tencent Hunyuan 3D 2.0 Community License), see tools/hunyuan/README.md",
+        "report": "tools/blender/reports/ent_howler.json",
+        "triangles": 11730,
+        "bytes": 3297612,
+        "clips": [
+          "attack_recover",
+          "attack_strike",
+          "attack_windup",
+          "death",
+          "idle_listen",
+          "jumpscare",
+          "lope",
+          "notice",
+          "run_search",
+          "screech",
+          "stagger",
+          "stalk",
+          "walk"
+        ]
+      }
     },
     {
       "id": "ent_smiler",
       "role": "entity: face in the dark, banished by the flashlight",
       "priority": "P0",
       "path": "public/assets/models/ent_smiler.glb",
-      "status": "model v1 built and in the game (needs a playtest); concept review: concept approved with notes: needle teeth from B everywhere, grin wider than the head",
+      "status": "model v2 (Hunyuan3D scan, fitted to the v1 rig) in the game, needs a playtest; concept review: concept approved with notes: needle teeth from B everywhere, grin wider than the head",
       "placeholder_in_game": "procedural primitives + canvas face in entities.ts (buildSmilerMesh)",
       "technical": {
         "format": "glb, textures embedded as PNG/JPEG, no mesh compression yet (planned: meshopt, KTX2)",
@@ -442,7 +466,28 @@
           ]
         }
       },
-      "ai_generated": true
+      "ai_generated": true,
+      "model_v2": {
+        "file": "public/assets/models/ent_smiler.glb",
+        "source": "tools/blender/build_smiler_scan.py",
+        "scan": "tools/blender/sources/smiler_hunyuan2mv.glb",
+        "scan_made_with": "Hunyuan3D-2mv (Tencent Hunyuan 3D 2.0 Community License), see tools/hunyuan/README.md",
+        "report": "tools/blender/reports/ent_smiler.json",
+        "triangles": 7940,
+        "bytes": 1526512,
+        "clips": [
+          "attack_recover",
+          "attack_strike",
+          "attack_windup",
+          "banish",
+          "glide",
+          "glide_hunt",
+          "hover_idle",
+          "jumpscare",
+          "lit_recoil",
+          "notice"
+        ]
+      }
     },
     {
       "id": "vm_pistol",
