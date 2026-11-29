@@ -1,10 +1,13 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { clone as skeletonClone } from 'three/addons/utils/SkeletonUtils.js';
 
 /**
  * Models built by tools/blender (docs/design/art/model-contract.md). Every one is optional: until a file has loaded,
  * or if it fails, the game keeps its procedural placeholder for that thing.
+ * The files are compressed by tools/compress_models.mjs: Meshopt geometry and animation (decoded here) and WebP
+ * textures (which three.js reads natively). Uncompressed files, straight from Blender, load too.
  */
 export type ModelId = 'props' | 'ent_skin_stealer' | 'ent_howler' | 'ent_smiler' | 'vm_pistol';
 
@@ -42,7 +45,7 @@ function markShared(root: THREE.Object3D): void {
 
 export class GameAssets {
   private readonly models = new Map<ModelId, LoadedModel>();
-  private readonly loader = new GLTFLoader();
+  private readonly loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   public readonly failed: ModelId[] = [];
 
   constructor(private readonly baseUrl: string) {}

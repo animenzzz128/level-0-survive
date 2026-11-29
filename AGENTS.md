@@ -90,8 +90,10 @@ CI: `.github/workflows/pages.yml`, job `build`, runs install, lint, test and bui
 - `metadata.json` and the `GEMINI_API_KEY` in `.env.example` are AI Studio leftovers; the game makes no Gemini calls.
 - Never toggle a light's `visible` during a run. three.js recompiles every lit shader when the light count changes (the old tape-pickup hitch). Change `intensity` instead.
 - Recoil is an offset that decays, not a change to the look angle; keep it that way.
-- The `.glb` files in `public/assets/models/` are build output of `tools/blender/build_*.py`. Change the script and
-  re-run it; never edit a `.glb` by hand. Every model is optional: the procedural placeholder stays as the fallback.
+- The `.glb` files in `public/assets/models/` are build output of `tools/blender/build_*.py`, then compressed by
+  `node tools/compress_models.mjs` (Meshopt and WebP). To change one, change its script, re-run it, run
+  `inspect_glb.py`, then compress it. Never edit a `.glb` by hand. Every model is optional: the procedural placeholder
+  stays as the fallback.
 - Never run `mergeStaticMeshes` on model meshes: it disposes geometry the asset cache still shares.
 - The v1 creature scripts (`build_skin_stealer.py`, `build_howler.py`, `build_smiler.py`) run on their own write the
   v1 model over v2. The v2 models come from the `build_*_scan.py` scripts, which import the v1 script for the rig,
