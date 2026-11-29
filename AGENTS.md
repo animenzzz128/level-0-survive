@@ -16,13 +16,23 @@ CI: `.github/workflows/pages.yml`, job `build`, runs install, lint, test and bui
 
 ## How changes land
 
-- `main` is protected: no direct pushes (AI Studio included). Everything goes through a PR, and `build` and `playtest-gate` must pass.
+- `main` is protected: no direct pushes (AI Studio included). Everything goes through a PR, and `build` must pass. (`playtest-gate` is paused; see below.)
 - One writer per branch. Another tool or Claude/Codex session working on the game uses its own branch or `git worktree`, never a shared working tree.
 - Commit each finished step on the branch. One PR per phase or batch.
 - Evaluations, audits and design drafts are committed to `docs/review/` or `docs/design/`, not left in a session folder. Index: [docs/review/README.md](docs/review/README.md).
 
 ## Playtesting a PR
 
+- **Paused for early development** (Jacky, 2026-11-29): updates come too often to play every PR before it merges.
+  - `playtest-gate` still runs on every PR. It shows a warning instead of failing, and it is not a required check on `main`, so a PR can merge without `Playtest: done`.
+  - Still write the `Playtest:` line, and keep it honest: the rules below are unchanged.
+  - To turn it back on, in one PR that changes only `.github/` and this file (`Playtest: n/a — CI only`):
+    1. Set `PLAYTEST_GATE_MODE: enforce` in `.github/workflows/playtest-gate.yml`.
+    2. Remove this paused note, and put `playtest-gate` back in "How changes land" and the PR template.
+    3. After it merges, make the check required on `main` again:
+       ```bash
+       echo '{"strict":false,"checks":[{"context":"build","app_id":15368},{"context":"playtest-gate","app_id":15368}]}' | gh api -X PATCH repos/animenzzz128/level-0-survive/branches/main/protection/required_status_checks --input -
+       ```
 - The PR description needs a `Playtest:` line (see the PR template). Rules: `.github/scripts/playtest-gate.mjs`.
   - Any change under `src/` (except `*.test.ts`), `public/`, `index.html` or `vite.config.ts` needs `Playtest: done — <device, how long, what you saw>`.
   - `Playtest: n/a — <why>` is only accepted when no game file changed.

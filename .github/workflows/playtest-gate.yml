@@ -1,8 +1,10 @@
 name: Playtest gate
 
-# A PR that changes the game can't merge until a person has played it. The PR description carries one line:
+# Checks that a PR which changes the game was played by a person. The PR description carries one line:
 #   Playtest: done — <device, how long, what you saw>  |  Playtest: n/a — <why>  |  Playtest: needs-playtest
-# Rules and self-test: .github/scripts/playtest-gate.mjs. Required on main by branch protection.
+# Rules and self-test: .github/scripts/playtest-gate.mjs.
+# Paused for early development (2026-11-29): PLAYTEST_GATE_MODE is "advisory", so it warns and never blocks, and it
+# is not a required check on main. To turn it back on, see AGENTS.md, "Playtesting a PR".
 on:
   pull_request:
     types: [opened, edited, synchronize, reopened, ready_for_review]
@@ -32,6 +34,8 @@ jobs:
         run: node .github/scripts/playtest-gate.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          # "enforce": a missing playtest fails the check. "advisory": it only warns.
+          PLAYTEST_GATE_MODE: advisory
           # Game files: a change here needs "Playtest: done". Tests are excluded.
           GAMEPLAY_PATHS: '^(src/|public/|index\.html$|vite\.config\.ts$)'
           NON_GAMEPLAY_PATHS: '\.test\.tsx?$'
