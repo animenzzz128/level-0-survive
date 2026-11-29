@@ -1,6 +1,6 @@
 {
   "file": "ent_smiler.glb",
-  "bytes": 1256340,
+  "bytes": 1526512,
   "nodes": [
     {
       "name": "smiler_rig",
@@ -54,16 +54,19 @@
   "meshes": [
     {
       "name": "smiler_body",
-      "triangles": 4072,
+      "triangles": 5198,
       "materials": [
         "smiler_void"
       ],
       "skinned": true,
-      "shape_keys": []
+      "shape_keys": [
+        "Basis",
+        "grin_open"
+      ]
     },
     {
       "name": "smiler_face",
-      "triangles": 2930,
+      "triangles": 2742,
       "materials": [
         "smiler_glow"
       ],
@@ -191,48 +194,48 @@
   "top_level_bounds": {
     "smiler_rig": {
       "min": [
-        -0.3876,
-        -0.2815,
-        0.2032
+        -0.4245,
+        -0.2553,
+        0.2008
       ],
       "max": [
-        0.3876,
-        0.4686,
-        2.15
+        0.4245,
+        0.2545,
+        2.1497
       ],
       "size": [
-        0.7753,
-        0.7501,
-        1.9468
+        0.849,
+        0.5098,
+        1.9489
       ]
     }
   },
-  "triangles_total": 7002,
+  "triangles_total": 7940,
   "rest_sockets": {
     "JS_CAM": [
       0.0,
-      1.95,
-      0.83
+      1.89,
+      0.7814
     ],
     "HIT_head": [
       0.0,
       1.88,
-      -0.0
+      0.0
     ],
     "SOCKET_eyes": [
       0.0,
-      2.03,
-      0.23
+      1.965,
+      0.2377
     ],
     "SOCKET_mouth": [
       0.0,
-      1.86,
-      0.28
+      1.8335,
+      0.2314
     ],
     "HIT_body": [
       0.0,
       0.89,
-      -0.0
+      0.0
     ]
   },
   "socket_warnings": [],
