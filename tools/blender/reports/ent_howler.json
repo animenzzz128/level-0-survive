@@ -1,6 +1,7 @@
 {
   "file": "ent_howler.glb",
   "bytes": 3297612,
+  "bytes_compressed": 1811328,
   "nodes": [
     {
       "name": "howler_rig",

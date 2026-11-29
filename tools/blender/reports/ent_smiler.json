@@ -1,6 +1,7 @@
 {
   "file": "ent_smiler.glb",
   "bytes": 1526512,
+  "bytes_compressed": 574988,
   "nodes": [
     {
       "name": "smiler_rig",
