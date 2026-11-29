@@ -9,6 +9,9 @@
 // NON_GAMEPLAY_PATHS (tests). A PR may not change .github/ and game files together, so the gate can't be
 // loosened in the same PR it would block.
 //
+// PLAYTEST_GATE_MODE (set in the workflow): "enforce" fails the check, so branch protection blocks the merge;
+// "advisory" reports the same result as a warning and passes. Unset means enforce.
+//
 // Run by .github/workflows/playtest-gate.yml on every PR open, edit and push. Tested by playtest-gate.test.mjs.
 
 import { appendFileSync, readFileSync } from "node:fs";
@@ -82,6 +85,17 @@ export function evaluate({ body, files, gameplay, nonGameplay }) {
   return { ok: false, message: `Unrecognised \`Playtest:\` value "${value}". Use \`done — …\`, \`n/a — …\` or \`needs-playtest\`.` };
 }
 
+/**
+ * What the check does with a result. Advisory mode never fails, it only warns.
+ * @returns {{ exitCode: number, heading: string }}
+ */
+export function verdict(result, mode = "enforce") {
+  if (mode !== "enforce" && mode !== "advisory") throw new Error(`PLAYTEST_GATE_MODE must be "enforce" or "advisory", got "${mode}".`);
+  if (result.ok) return { exitCode: 0, heading: "✅ Playtest gate passed" };
+  if (mode === "advisory") return { exitCode: 0, heading: "⚠️ Playtest gate (advisory: warns, doesn't block)" };
+  return { exitCode: 1, heading: "❌ Playtest gate failed" };
+}
+
 async function changedFiles(repo, number, token) {
   const files = [];
   for (let page = 1; page <= 30; page++) {
@@ -100,6 +114,8 @@ async function changedFiles(repo, number, token) {
 }
 
 async function main() {
+  const mode = process.env.PLAYTEST_GATE_MODE || "enforce";
+  verdict({ ok: true, message: "" }, mode); // reject a mistyped mode before doing anything
   const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, "utf8"));
   const pr = event.pull_request;
   if (!pr) throw new Error("Not a pull_request event.");
@@ -111,10 +127,12 @@ async function main() {
     gameplay: new RegExp(process.env.GAMEPLAY_PATHS),
     nonGameplay: process.env.NON_GAMEPLAY_PATHS ? new RegExp(process.env.NON_GAMEPLAY_PATHS) : null,
   });
-  const line = `${result.ok ? "✅ Playtest gate passed" : "❌ Playtest gate failed"}\n\n${result.message}\n`;
+  const { exitCode, heading } = verdict(result, mode);
+  const line = `${heading}\n\n${result.message}\n`;
   console.log(line);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, line);
-  if (!result.ok) process.exit(1);
+  if (!result.ok && exitCode === 0) console.log(`::warning title=Playtest gate (advisory)::${result.message.split("\n")[0]}`);
+  process.exit(exitCode);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {

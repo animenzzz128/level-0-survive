@@ -1,7 +1,7 @@
 // Self-test for the playtest gate (run first in playtest-gate.yml: a gate that silently passes everything is worse than none).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { evaluate, playtestValue } from "./playtest-gate.mjs";
+import { evaluate, playtestValue, verdict } from "./playtest-gate.mjs";
 
 const cfg = { gameplay: /^(src\/|index\.html$)/, nonGameplay: /\.test\.ts$/ };
 const run = (body, files) => evaluate({ ...cfg, body, files });
@@ -41,4 +41,16 @@ test(".github and game files can't change in one PR", () => {
   assert.equal(r.ok, false);
   assert.match(r.message, /Split it/);
   assert.equal(run("Playtest: n/a — CI only", [".github/workflows/ci.yml"]).ok, true);
+});
+
+test("enforce mode fails the check; advisory mode warns and passes; a mistyped mode is an error", () => {
+  const failed = run("Playtest: needs-playtest", ["src/game/engine.ts"]);
+  const passed = run("Playtest: n/a — docs only", ["README.md"]);
+  assert.equal(verdict(failed).exitCode, 1, "unset mode enforces");
+  assert.equal(verdict(failed, "enforce").exitCode, 1);
+  assert.equal(verdict(failed, "advisory").exitCode, 0);
+  assert.match(verdict(failed, "advisory").heading, /advisory/);
+  assert.equal(verdict(passed, "enforce").exitCode, 0);
+  assert.equal(verdict(passed, "advisory").exitCode, 0);
+  assert.throws(() => verdict(passed, "off"), /PLAYTEST_GATE_MODE/);
 });
